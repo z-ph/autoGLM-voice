@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎤 AutoGLM 语音助手 - 一键安装</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .step-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .btn {
+            display: block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 0;
+            transition: transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+        
+        .code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: "Courier New", monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        
+        .qr-section {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #999;
+            font-size: 12px;
+        }
+        
+        a {
+            color: #667eea;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 20px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            line-height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎤 AutoGLM 语音助手</h1>
+            <p>让手机听懂你的话 · 一键安装</p>
+        </div>
+        
+        <!-- 进度条 -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress">0%</div>
+        </div>
+        
+        <!-- 步骤 1：下载 Auto.js -->
+        <div class="step" id="step1">
+            <div class="step-title">
+                <span class="step-number">1</span>
+                下载 Auto.js
+            </div>
+            <p style="margin: 10px 0; color: #666; font-size: 14px;">
+                Auto.js 是运行脚本的安卓应用
+            </p>
+            <a href="https://github.com/hyb1996/Auto.js/releases/download/4.1.1-alpha2/autojs-v4.1.1-alpha2.apk" 
+               class="btn btn-success" 
+               onclick="updateProgress(20)">
+                📥 点击下载 Auto.js
+            </a>
+            <p style="margin-top: 10px; font-size: 13px; color: #999;">
+                如果下载失败，访问：<a href="https://github.com/hyb1996/Auto.js/releases" target="_blank">GitHub Releases</a>
+            </p>
+        </div>
+        
+        <!-- 步骤 2：下载脚本 -->
+        <div class="step" id="step2">
+            <div class="step-title">
+                <span class="step-number">2</span>
+                下载脚本文件
+            </div>
+            <p style="margin: 10px 0; color: #666; font-size: 14px;">
+                需要下载 2 个文件
+            </p>
+            <a href="https://raw.githubusercontent.com/z-ph/autoGLM-voice/main/autojs-voice-assistant.js" 
+               class="btn" 
+               download="autojs-voice-assistant.js"
+               onclick="updateProgress(40)">
+                📄 下载主脚本
+            </a>
+            <a href="https://raw.githubusercontent.com/z-ph/autoGLM-voice/main/config.js" 
+               class="btn btn-secondary"
+               download="config.js"
+               onclick="updateProgress(60)">
+                📄 下载配置文件
+            </a>
+        </div>
+        
+        <!-- 步骤 3：授权设置 -->
+        <div class="step" id="step3">
+            <div class="step-title">
+                <span class="step-number">3</span>
+                授权设置
+            </div>
+            <div class="warning">
+                <strong>⚠️ 必须完成以下设置：</strong>
+                <ul style="margin: 10px 0 0 20px; font-size: 13px;">
+                    <li>开启无障碍服务</li>
+                    <li>允许悬浮窗权限</li>
+                    <li>允许录音权限</li>
+                </ul>
+            </div>
+            <p style="margin-top: 10px; font-size: 13px; color: #666;">
+                打开 Auto.js 后会自动引导你设置
+            </p>
+        </div>
+        
+        <!-- 步骤 4：配置 API Key -->
+        <div class="step" id="step4">
+            <div class="step-title">
+                <span class="step-number">4</span>
+                配置 API Key
+            </div>
+            <p style="margin: 10px 0; color: #666; font-size: 14px;">
+                用文本编辑器打开 config.js，替换 API Key
+            </p>
+            <div class="code">API_KEY: "你的智谱 API Key"</div>
+            <a href="https://open.bigmodel.cn" target="_blank" class="btn btn-secondary">
+                🔑 获取智谱 API Key
+            </a>
+        </div>
+        
+        <!-- 步骤 5：运行 -->
+        <div class="step success" id="step5">
+            <div class="step-title">
+                <span class="step-number">5</span>
+                运行脚本
+            </div>
+            <p style="margin: 10px 0; color: #666; font-size: 14px;">
+                在 Auto.js 中找到脚本，点击 ▶️ 运行<br>
+                点击屏幕上的🎤按钮开始使用！
+            </p>
+        </div>
+        
+        <!-- 快捷操作 -->
+        <div class="qr-section">
+            <p style="margin-bottom: 15px; font-weight: bold;">📱 手机扫码访问此页面</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://z-ph.github.io/autoGLM-voice" 
+                 alt="QR Code" 
+                 style="border-radius: 10px;">
+        </div>
+        
+        <!-- 快捷下载 -->
+        <div style="margin-top: 20px;">
+            <a href="https://github.com/z-ph/autoGLM-voice" target="_blank" class="btn">
+                🌐 访问 GitHub 项目页
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>AutoGLM Voice v1.0.0</p>
+            <p>基于 <a href="https://github.com/hyb1996/Auto.js" target="_blank">Auto.js</a> · 
+               <a href="https://open.bigmodel.cn" target="_blank">智谱 AI</a></p>
+        </div>
+    </div>
+    
+    <script>
+        function updateProgress(percent) {
+            document.getElementById('progress').style.width = percent + '%';
+            document.getElementById('progress').textContent = percent + '%';
+        }
+        
+        // 自动检测是否已下载
+        window.addEventListener('load', function() {
+            console.log('AutoGLM Voice 安装页面已加载');
+        });
+    </script>
+</body>
+</html>
